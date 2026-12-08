@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-pale text-navy antialiased;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-navy;
+  }
+
+  /* Clear focus ring for keyboard users of every age. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-royal ring-offset-2;
+  }
+
+  ::selection {
+    @apply bg-royal-light text-navy;
+  }
+}
+
+@media print {
+  @page {
+    margin: 14mm;
+    size: auto;
+  }
+
+  body {
+    background: #ffffff !important;
+  }
+
+  .print-hide {
+    display: none !important;
+  }
+
+  .print-plain {
+    box-shadow: none !important;
+    border-color: #d8dee8 !important;
+  }
+
+  .print-break-inside-avoid {
+    break-inside: avoid;
+  }
+}

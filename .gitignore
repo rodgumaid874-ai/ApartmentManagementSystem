@@ -1,0 +1,16 @@
+node_modules
+dist
+dist-ssr
+build
+.next
+*.local
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+*.tsbuildinfo
+.vite
+coverage
+/freebuff-sites-build/
+/artifacts/
