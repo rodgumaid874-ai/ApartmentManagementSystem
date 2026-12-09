@@ -85,12 +85,20 @@ Sample data is clearly separated from real data: it lives in
    message. Public sign-ups can be left on without risk — a new account is never an
    administrator — but turning them off under **Authentication → Providers → Email**
    is still recommended.
-4. Copy `.env.example` to `.env` and fill in:
+4. Copy `.env.example` to `.env` and fill in the Project URL and the publishable key
+   (older projects call it the "anon" key). Both are in the project's **Connect**
+   dialog, or under **Settings → API Keys** — the older **Settings → API** page no
+   longer exists:
 
    ```
    VITE_SUPABASE_URL=https://your-project.supabase.co
-   VITE_SUPABASE_ANON_KEY=your-anon-key
+   VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_your-key
    ```
+
+   New projects show a **publishable key** (`sb_publishable_…`). Supabase retires the
+   older "anon" key in early 2027, so the app reads `VITE_SUPABASE_PUBLISHABLE_KEY`
+   first and falls back to `VITE_SUPABASE_ANON_KEY` for existing projects. Set one of
+   them; if both are set, the publishable key wins.
 
 5. Restart `npm run dev` (or rebuild). The app switches to the real database, the
    sample banner disappears and payment history is now persistent.
@@ -99,8 +107,9 @@ Sample data is clearly separated from real data: it lives in
    for local work) to the Redirect URLs. Password recovery emails link back to this
    page, and Supabase refuses redirects that are not allowlisted.
 
-Only the **public anon key** belongs in the browser. The service-role key must never
-be added to this project; RLS protects the records instead.
+Only the **publishable key** (or the legacy **anon key**) belongs in the browser. The
+**secret** / **service-role** key must never be added to this project; RLS protects the
+records instead.
 
 ## Database schema and relationships
 
@@ -140,7 +149,8 @@ erDiagram
 - RLS is the second layer: `anon` has no table privileges at all, and `authenticated`
   users can only touch rental records when `public.is_administrator()` is true. Each user
   can read and update only their own profile row.
-- The browser only ever holds the public anon key and the signed-in user's JWT.
+- The browser only ever holds the public publishable key (or the legacy anon key) and
+  the signed-in user's JWT.
 
 ### Password recovery
 

@@ -13,8 +13,9 @@ import type {
  * SAMPLE DATA — for preview only.
  *
  * This dataset is generated in the browser and never sent to Supabase.
- * When VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY are configured the app
- * switches to the real database and this file is not used.
+ * When VITE_SUPABASE_URL and a public key (VITE_SUPABASE_PUBLISHABLE_KEY, or the
+ * legacy VITE_SUPABASE_ANON_KEY) are configured the app switches to the real
+ * database and this file is not used.
  */
 
 const now = new Date();

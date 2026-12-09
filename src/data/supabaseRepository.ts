@@ -11,9 +11,10 @@ import type {
 } from "@/lib/types";
 
 /**
- * Supabase repository. All reads and writes go through the anon key plus the
- * signed-in administrator's JWT, so Row Level Security applies to every query.
- * Service-role keys are never used in the browser.
+ * Supabase repository. All reads and writes go through the public key (publishable,
+ * or the legacy anon key) plus the signed-in administrator's JWT, so Row Level
+ * Security applies to every query. Secret / service-role keys are never used in the
+ * browser.
  */
 
 function client() {

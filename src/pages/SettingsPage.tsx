@@ -212,16 +212,18 @@ export function SettingsPage() {
                       <code className="rounded bg-pale px-1.5 py-0.5 font-mono text-[13px] text-navy">
                         .env
                       </code>{" "}
-                      and fill in your project URL and anon key, then restart the app.
+                      and fill in your project URL and publishable key (older projects: the anon
+                      key), then restart the app.
                     </li>
                   </ol>
                   <pre className="overflow-x-auto rounded-lg bg-navy px-4 py-3 text-[13px] leading-relaxed text-white">
 {`VITE_SUPABASE_URL=https://your-project.supabase.co
-VITE_SUPABASE_ANON_KEY=your-anon-key`}
+VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_your-key`}
                   </pre>
                   <p className="text-[13px] text-muted">
-                    Only the public anon key belongs in the browser. Never put the service-role key
-                    in this project — Row Level Security protects the records instead.
+                    Only the public publishable key (or the legacy anon key) belongs in the browser.
+                    Never put the secret or service-role key in this project — Row Level Security
+                    protects the records instead.
                   </p>
                 </div>
 

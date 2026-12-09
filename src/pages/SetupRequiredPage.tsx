@@ -84,9 +84,13 @@ export function SetupRequiredPage() {
               </code>{" "}
               and{" "}
               <code className="rounded bg-pale px-1.5 py-0.5 font-mono text-[13px] text-navy">
+                VITE_SUPABASE_PUBLISHABLE_KEY
+              </code>{" "}
+              (the public key — never the secret or service-role key). Older projects use{" "}
+              <code className="rounded bg-pale px-1.5 py-0.5 font-mono text-[13px] text-navy">
                 VITE_SUPABASE_ANON_KEY
               </code>{" "}
-              (the public anon/publishable key only — never the service-role key).
+              instead. Supabase retires that key in early 2027.
             </Step>
 
             <Step number={5} title="Restart the dev server">
